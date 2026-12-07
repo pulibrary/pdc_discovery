@@ -66,20 +66,20 @@
       }
     },
     "chromedriver@latest": {
-      "last_modified": "2026-11-28T11:50:54Z",
-      "resolved": "github:NixOS/nixpkgs/89db5ee865dba0736efc680a51a726e7fb4152d7#chromedriver",
+      "last_modified": "2026-12-03T14:10:04Z",
+      "resolved": "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18#chromedriver",
       "source": "devbox-search",
-      "version": "158.0.8127.89",
+      "version": "158.0.8127.108",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/5cxph0r2275lavig4a16q9j8xpbm6gin-chromedriver-158.0.8127.89",
+              "path": "/nix/store/rqh49j7v291l7v5f1mvx9carkmcyba9r-chromedriver-158.0.8127.108",
               "default": true
             }
           ],
-          "store_path": "/nix/store/5cxph0r2275lavig4a16q9j8xpbm6gin-chromedriver-158.0.8127.89"
+          "store_path": "/nix/store/rqh49j7v291l7v5f1mvx9carkmcyba9r-chromedriver-158.0.8127.108"
         }
       }
     },
@@ -245,8 +245,8 @@
       }
     },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
-      "last_modified": "2026-12-01T01:59:09Z",
-      "resolved": "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd?lastModified=1796090349&narHash=sha256-5srci57zsJ5GoJXaLjCpxTUI%2FD8FJTt%2BuDCcC4gMcC0%3D"
+      "last_modified": "2026-12-03T14:10:04Z",
+      "resolved": "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18?lastModified=1796307004&narHash=sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw%3D"
     },
     "glibcLocales@latest": {
       "last_modified": "2026-11-30T15:28:41Z",
@@ -1002,54 +1002,54 @@
         }
       }
     },
-    "ruby@4.0.9": {
-      "last_modified": "2026-11-16T14:48:49Z",
+    "ruby@4.0.10": {
+      "last_modified": "2026-12-03T14:10:04Z",
       "plugin_version": "0.0.2",
-      "resolved": "github:NixOS/nixpkgs/e21fec321d73511849707a7585e4ea155ee4bf40#ruby_4_0",
+      "resolved": "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18#ruby_4_0",
       "source": "devbox-search",
-      "version": "4.0.9",
+      "version": "4.0.10",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/l4g7pm305jj1b84xsxy6w5ajksa0q2sk-ruby-4.0.9",
+              "path": "/nix/store/6lh3yrmzvm7sy0da473k88ywrkgwh0v5-ruby-4.0.10",
               "default": true
             },
             {
               "name": "devdoc",
-              "path": "/nix/store/8f8psj0l6s735kvgslb93a8hl8976ddq-ruby-4.0.9-devdoc"
+              "path": "/nix/store/k59zg02bqrk533jbjww5cc0zgcxr418x-ruby-4.0.10-devdoc"
             }
           ],
-          "store_path": "/nix/store/l4g7pm305jj1b84xsxy6w5ajksa0q2sk-ruby-4.0.9"
+          "store_path": "/nix/store/6lh3yrmzvm7sy0da473k88ywrkgwh0v5-ruby-4.0.10"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/3j3qrriv3dqmwdkcwwjbdcm24pswc2fn-ruby-4.0.9",
+              "path": "/nix/store/k5iadjqzhvajlxfcq4hz7b1psasq200q-ruby-4.0.10",
               "default": true
             },
             {
               "name": "devdoc",
-              "path": "/nix/store/4v1cd0kigz72kg0vk007cmixmsvk6i9a-ruby-4.0.9-devdoc"
+              "path": "/nix/store/v2y16bvnm5ng8g50j83ypsvq2ldyz4ym-ruby-4.0.10-devdoc"
             }
           ],
-          "store_path": "/nix/store/3j3qrriv3dqmwdkcwwjbdcm24pswc2fn-ruby-4.0.9"
+          "store_path": "/nix/store/k5iadjqzhvajlxfcq4hz7b1psasq200q-ruby-4.0.10"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/h11lx9dmwajj9wphz60apd9akhsgwvnw-ruby-4.0.9",
+              "path": "/nix/store/lnirz0m0vw04ywy6ys5a1y5i5jsspq7n-ruby-4.0.10",
               "default": true
             },
             {
               "name": "devdoc",
-              "path": "/nix/store/vpm8y1ly9dw8f5mkl3y2s1nsyf3rz9wn-ruby-4.0.9-devdoc"
+              "path": "/nix/store/mr1lc02zfb4m43rb7m5aaj88b8j99jn5-ruby-4.0.10-devdoc"
             }
           ],
-          "store_path": "/nix/store/h11lx9dmwajj9wphz60apd9akhsgwvnw-ruby-4.0.9"
+          "store_path": "/nix/store/lnirz0m0vw04ywy6ys5a1y5i5jsspq7n-ruby-4.0.10"
         }
       }
     },
