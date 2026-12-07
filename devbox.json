@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
   "packages": {
-    "ruby": "4.0.9",
+    "ruby": "4.0.10",
     "nodejs": "24",
     "yarn-berry_4": "latest",
     "postgresql": "15.7",
