@@ -356,6 +356,79 @@ RSpec.describe WorksIndexer do
           expect(files).not_to be_empty
         end
       end
+
+      context "when a work is incomplete" do
+        let(:approved_work) { file_fixture("bitklavier_binaural.json").read }
+        let(:withdrawn_work) { file_fixture("pdc_describe_data/pdc_describe_withdrawn.json").read }
+        let(:rss_url) { "https://pdc-describe-prod.princeton.edu/describe/works.rss" }
+        let(:incomplete_rss) do
+          <<~XML
+            <?xml version="1.0" encoding="UTF-8"?>
+            <rss version="2.0">
+              <channel>
+                <item>
+                  <url>https://pdc-describe-prod.princeton.edu/describe/works/6.json</url>
+                </item>
+                <item>
+                  <url>https://pdc-describe-prod.princeton.edu/describe/works/20.json</url>
+                </item>
+              </channel>
+            </rss>
+          XML
+        end
+
+        def solr_docs
+          Blacklight.default_index.connection.commit
+          Blacklight.default_index.connection.get("select", params: { q: "*:*" })["response"]["docs"]
+        end
+
+        before do
+          Blacklight.default_index.connection.delete_by_query("*:*")
+          Blacklight.default_index.connection.commit
+        end
+
+        it "does not index none, draft, or awaiting_approval works" do
+          %w[none draft awaiting_approval].each do |state|
+            json = { "resource" => { "doi" => "10.80021/t4ef-kr07" }, "state" => state }.to_json
+            indexer.index_one(json)
+          end
+
+          expect(solr_docs).to be_empty
+        end
+
+        it "indexes a work once it is approved" do
+          indexer.index_one({ "resource" => { "doi" => "10.34770/r75s-9j74" }, "state" => "draft" }.to_json)
+          expect(solr_docs).to be_empty
+
+          indexer.index_one(approved_work)
+          expect(solr_docs.pluck("id")).to eq ["doi-10-34770-r75s-9j74"]
+          expect(solr_docs.first["state_ssi"]).to eq "approved"
+        end
+
+        it "indexes withdrawn and deletion-marker works" do
+          indexer.index_one(withdrawn_work)
+          deletion_marker = JSON.parse(withdrawn_work)
+          deletion_marker["state"] = "deletion_marker"
+          deletion_marker["resource"]["doi"] = "10.80021/t4ef-k999"
+          indexer.index_one(deletion_marker.to_json)
+
+          expect(solr_docs.pluck("state_ssi")).to contain_exactly("withdrawn", "deletion_marker")
+        end
+
+        it "skips incomplete works while indexing an RSS feed" do
+          draft_work = { "resource" => { "doi" => "10.80021/t4ef-kr07" }, "state" => "draft" }.to_json
+          stub_request(:get, rss_url).to_return(status: 200, body: incomplete_rss, headers: {})
+          stub_request(:get, "https://pdc-describe-prod.princeton.edu/describe/works/6.json")
+            .to_return(status: 200, body: draft_work, headers: {})
+          stub_request(:get, "https://pdc-describe-prod.princeton.edu/describe/works/20.json")
+            .to_return(status: 200, body: approved_work, headers: {})
+
+          Rails.configuration.pdc_discovery.index_pdc_describe = true
+          indexer.index
+
+          expect(solr_docs.pluck("id")).to eq ["doi-10-34770-r75s-9j74"]
+        end
+      end
     end
   end
 end
