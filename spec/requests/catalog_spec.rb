@@ -161,9 +161,24 @@ RSpec.describe "Catalog", type: :request do
       expect(response.status).to eq(200)
     end
 
-    it "renders draft works as HTML without double render" do
+    it "does not render an incomplete draft work" do
       get "/catalog/doi-10-80021-t4ef-kr07" # draft work
-      expect(response.status).to eq(200)
+      expect(response).to redirect_to("/errors/not_found")
+    end
+
+    it "does not resolve a DOI for an incomplete draft work" do
+      get "/doi/10.80021/t4ef-kr07"
+      expect(response).to redirect_to("/errors/not_found")
+    end
+
+    it "hides incomplete works that are still in Solr" do
+      %w[draft none awaiting_approval].each do |state|
+        document_id = "doi-10-80021-stale-#{state}"
+        Blacklight.default_index.connection.add({ id: document_id, state_ssi: state })
+        Blacklight.default_index.connection.commit
+        get "/catalog/#{document_id}"
+        expect(response).to redirect_to("/errors/not_found")
+      end
     end
 
     it "renders withdrawn works as HTML without double render" do

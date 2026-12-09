@@ -5,8 +5,12 @@ require 'traject'
 require 'open-uri'
 
 ##
-# Fetch an RSS feed of all works (Approved, Draft, and Withdrawn) from PDC Describe. For each work, index a PDC Describe JSON resource to solr.
+# Fetch an RSS feed of works from PDC Describe and index each JSON resource to Solr.
+# Approved, withdrawn, and deletion-marker works are indexed.
+# none, draft, and awaiting_approval are skipped so incomplete datasets stay out of Discovery.
 class WorksIndexer
+  # awaiting_approval is harvested as "draft". The raw value is listed in case a feed sends it.
+  INCOMPLETE_STATES = %w[none draft awaiting_approval].freeze
   ##
   # See config/pdc_discovery.yml for configuration of the RSS feed that
   # this indexer uses to harvest data from PDC Describe.
@@ -48,6 +52,8 @@ class WorksIndexer
   end
 
   def index_one(json)
+    return if skip_incomplete?(json)
+
     resource_xml = prep_for_indexing(json)
     traject_indexer.process(resource_xml)
     traject_indexer.complete
@@ -103,6 +109,19 @@ private
     end
   end
 
+  def incomplete?(json)
+    state = JSON.parse(json)["state"].to_s
+    INCOMPLETE_STATES.include?(state)
+  end
+
+  def skip_incomplete?(json, url: nil)
+    return false unless incomplete?(json)
+
+    source = url ? " from #{url}" : ""
+    Rails.logger.info "Indexing: Skipping incomplete work#{source}."
+    true
+  end
+
   def process_url(url)
     # Bumping the timeout to 60 seconds because datasets with lots of files (e.g. more than 30K files)
     # can take a while to be read (for example https://pdc-describe-prod.princeton.edu/describe/works/470.json)
@@ -110,6 +129,7 @@ private
     uri = URI.open(url, open_timeout: 60, read_timeout: 60)
     resource_json = uri.read
     elapsed_read = Time.zone.now - start_read
+    return if skip_incomplete?(resource_json, url: url)
 
     start_index = Time.zone.now
     resource_xml = prep_for_indexing(resource_json)

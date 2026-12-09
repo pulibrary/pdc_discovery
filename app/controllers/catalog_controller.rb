@@ -275,8 +275,8 @@ class CatalogController < ApplicationController
         case @document["state_ssi"]
         when "approved"
           render :show
-        when "draft"
-          render :show_draft
+        when "draft", "none", "awaiting_approval"
+          redirect_to(Rails.env.production? || Rails.env.staging? ? "/discovery/errors/not_found" : "/errors/not_found")
         when "withdrawn"
           render :show_withdrawn
         else
